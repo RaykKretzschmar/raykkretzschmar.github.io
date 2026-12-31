@@ -691,18 +691,32 @@ function addChatMessage(text, sender) {
     messagesContainer.scrollTop = messagesContainer.scrollHeight;
 }
 
+const MAX_CHAT_MESSAGE_LENGTH = 500;
+let isChatSending = false;
+
 async function sendChatMessage() {
     const input = document.getElementById('chat-input');
+    const sendBtn = document.getElementById('chat-send-btn');
     const messagesContainer = document.getElementById('chat-messages');
     const typingIndicator = document.getElementById('typing-indicator');
 
-    if (!input || !messagesContainer || !typingIndicator) {
+    if (!input || !messagesContainer || !typingIndicator || isChatSending) {
         return;
     }
 
     const message = input.value.trim();
     if (!message) {
         return;
+    }
+
+    if (message.length > MAX_CHAT_MESSAGE_LENGTH) {
+        addChatMessage(`Please keep your message under ${MAX_CHAT_MESSAGE_LENGTH} characters.`, 'bot');
+        return;
+    }
+
+    isChatSending = true;
+    if (sendBtn) {
+        sendBtn.disabled = true;
     }
 
     addChatMessage(message, 'user');
@@ -720,11 +734,20 @@ async function sendChatMessage() {
             body: JSON.stringify({ message })
         });
 
-        const data = await response.json();
+        let data = {};
+        try {
+            data = await response.json();
+        } catch {
+            data = {};
+        }
+
         typingIndicator.style.display = 'none';
 
         if (!response.ok) {
-            addChatMessage('Sorry, I am having trouble connecting right now. Please try again later.', 'bot');
+            addChatMessage(
+                data.reply || 'Sorry, I am having trouble connecting right now. Please try again later.',
+                'bot'
+            );
             console.error('Chat API error:', data.error || response.statusText);
             return;
         }
@@ -734,6 +757,11 @@ async function sendChatMessage() {
         typingIndicator.style.display = 'none';
         addChatMessage('Network error. Please check your connection and try again.', 'bot');
         console.error('Chat network error:', error);
+    } finally {
+        isChatSending = false;
+        if (sendBtn) {
+            sendBtn.disabled = false;
+        }
     }
 }
 
