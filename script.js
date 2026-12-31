@@ -115,6 +115,7 @@ function setupGravityModal() {
     }
 
     let gravitySim = null;
+    let updateModalControlsUI = () => {};
 
     function openModal(event) {
         event.preventDefault();
@@ -124,12 +125,30 @@ function setupGravityModal() {
 
         if (!gravitySim) {
             gravitySim = new GravitySimulation('gravity-modal-canvas', {
-                containerId: 'gravity-modal-canvas-wrap'
+                containerId: 'gravity-modal-canvas-wrap',
+                onStateChange: (state) => updateModalControlsUI(state)
             });
+
+            if (typeof bindGravityControls === 'function') {
+                updateModalControlsUI = bindGravityControls(gravitySim, {
+                    launchBtn: document.getElementById('modal-ctrl-launch'),
+                    panBtn: document.getElementById('modal-ctrl-pan'),
+                    zoomOutBtn: document.getElementById('modal-ctrl-zoom-out'),
+                    zoomInBtn: document.getElementById('modal-ctrl-zoom-in'),
+                    pauseBtn: document.getElementById('modal-ctrl-pause'),
+                    centerBtn: document.getElementById('modal-ctrl-center'),
+                    resetBtn: document.getElementById('modal-ctrl-reset'),
+                    countEl: document.getElementById('modal-ctrl-count')
+                });
+            }
         }
 
-        gravitySim.resizeCanvas();
         gravitySim.start();
+        requestAnimationFrame(() => {
+            if (gravitySim) {
+                gravitySim.resizeCanvas();
+            }
+        });
         closeButton.focus();
     }
 
