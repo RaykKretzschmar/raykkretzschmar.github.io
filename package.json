@@ -4,6 +4,7 @@
   "description": "Serverless API for Rayk's Portfolio Chatbot",
   "main": "api/chat.ts",
   "scripts": {
+    "build:cv": "bash scripts/build-cvs.sh",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],

@@ -5,6 +5,32 @@ const PUBLICATIONS_CACHE_TTL_MS = 1000 * 60 * 60 * 12;
 const PUBLICATIONS_FETCH_TIMEOUT_MS = 9000;
 
 const MANUAL_PUBLICATIONS = {
+    Preprint: [
+        {
+            title: 'Reliable evaluation for small molecule machine learning',
+            authors: [
+                'Leopold Brinkmann',
+                'Rayk Kretzschmar',
+                'Jonas A. Emmert',
+                'Gordan Prastalo',
+                'Alberto Dalla Tomba',
+                'Fleming Kretschmer',
+                'Sebastian Böcker'
+            ],
+            topics: ['Small Molecule Machine Learning', 'Cross-Validation', 'Cheminformatics'],
+            year: '2026',
+            venue: 'arXiv preprint',
+            statusLabel: 'Preprint',
+            statusClass: 'ongoing',
+            externalIds: [
+                {
+                    type: 'arXiv',
+                    value: '2612.01328',
+                    url: 'https://arxiv.org/abs/2612.01328'
+                }
+            ]
+        }
+    ],
     Conference: [
         {
             title: 'Evaluating Pre-training Objectives for TITE',
@@ -27,7 +53,8 @@ const MANUAL_PUBLICATIONS = {
             title: 'Evaluating pre-training techniques for single-vector encoder models',
             authors: ['Rayk Kretzschmar'],
             topics: ['Information Retrieval', 'Natural Language Processing', 'Machine Learning'],
-            year: '2025',
+            year: '2026',
+            venue: "Master's Thesis, Friedrich Schiller University Jena (submitted 2025, published 2026)",
             externalIds: [
                 {
                     type: 'DOI',
@@ -338,6 +365,8 @@ function renderPublicationGroups(publicationsByType) {
                     const publicationDetails = [entry.year, entry.venue, entry.pages ? `pp. ${entry.pages}` : '']
                         .filter(Boolean)
                         .join(' · ');
+                    const statusLabel = entry.statusLabel || (type === 'Preprint' ? 'Preprint' : 'Published');
+                    const statusClass = entry.statusClass || (type === 'Preprint' ? 'ongoing' : 'published');
 
                     return `
                         <li>
@@ -345,7 +374,7 @@ function renderPublicationGroups(publicationsByType) {
                             <span class="pub-authors">Authors: ${escapeHtml(authorsText)}</span>
                             <span class="pub-topics">Topics: ${escapeHtml(topicsText)}</span>
                             <span class="pub-meta">${escapeHtml(publicationDetails || 'Publication details not provided')}</span>
-                            <span class="status published">Published</span>
+                            <span class="status ${escapeHtml(statusClass)}">${escapeHtml(statusLabel)}</span>
                             <p class="contribution-note">${externalLink}</p>
                         </li>
                     `;
