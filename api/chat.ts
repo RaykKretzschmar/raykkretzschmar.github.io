@@ -34,7 +34,7 @@ Context (Rayk's Resume & Portfolio):
 - **Location:** Based in Gotha, Germany; working at Friedrich Schiller University Jena.
 - **Education:**
   - PhD Candidate in Bioinformatics / Computational Metabolomics (Friedrich Schiller University Jena, Chair of Bioinformatics / Böckerlab, Apr 2026 – present).
-  - M.Sc. Computational and Data Science (Friedrich Schiller University Jena, 2023 – Dec 2026; Specialization: NLP and Knowledge Graphs; Master's thesis: "Evaluating pre-training techniques for single-vector encoder models", submitted 2025, published 2026, DOI: 10.22032/dbt.69588).
+  - M.Sc. Computational and Data Science (Friedrich Schiller University Jena, 2023 – 2026; Specialization: NLP and Knowledge Graphs; Master's thesis: "Evaluating pre-training techniques for single-vector encoder models", submitted 2025, published 2026, DOI: 10.22032/dbt.69588).
   - B.Sc. Bioinformatics (Friedrich Schiller University Jena, 2016 – 2023; Bachelor's thesis: "Applying Chemical Organization Theory to Economic Systems").
 - **Experience:**
   - Research Associate (Wissenschaftlicher Mitarbeiter), FSU Jena, Chair of Bioinformatics / Böckerlab (Apr 2026 – present): Small molecule machine learning and computational metabolomics.
