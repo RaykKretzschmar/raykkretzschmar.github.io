@@ -256,6 +256,13 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     });
   }
 
+  if (body.consent !== true) {
+    return res.status(400).json({
+      error: 'Consent is required',
+      reply: 'Please accept the privacy notice in the chat window before sending a message.',
+    });
+  }
+
   const clientIp = getClientIp(req);
   const rateLimit = checkRateLimit(clientIp);
   if (!rateLimit.allowed) {

@@ -87,6 +87,25 @@
             color: rgba(203, 213, 225, 0.82);
         }
 
+        #ui .legal-hint {
+            margin-top: 6px;
+            font-size: 0.72rem;
+            color: rgba(203, 213, 225, 0.75);
+            pointer-events: auto;
+        }
+
+        #ui .legal-hint a {
+            color: #cbd5e1;
+            text-decoration: none;
+        }
+
+        #ui .legal-hint a:hover,
+        #ui .legal-hint a:focus-visible {
+            color: #fff;
+            text-decoration: underline;
+            outline: none;
+        }
+
         .back-link {
             flex-shrink: 0;
             white-space: nowrap;
@@ -246,6 +265,7 @@
             <h1>Gravity Simulator</h1>
             <p class="desktop-desc">Launch orbiting bodies and watch their trajectories bend through mutual gravity.</p>
             <p class="controls-hint">Drag to launch · Pinch/scroll to zoom · 2-finger drag, Pan mode, or WASD/arrows to pan.</p>
+            <p class="legal-hint"><a href="/impressum-de.html">Impressum</a> &middot; <a href="/privacy-de.html">Datenschutz</a></p>
         </div>
         <a href="/apps/" class="back-link"><span>← Back<span class="back-label-extra"> to Apps</span></span></a>
     </div>

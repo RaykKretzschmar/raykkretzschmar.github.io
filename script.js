@@ -1,9 +1,3 @@
-const ORCID_API_BASE = 'https://pub.orcid.org/v3.0';
-const SEMANTIC_SCHOLAR_API_BASE = 'https://api.semanticscholar.org/graph/v1';
-const PUBLICATIONS_CACHE_KEY = 'publications-cache-v1';
-const PUBLICATIONS_CACHE_TTL_MS = 1000 * 60 * 60 * 12;
-const PUBLICATIONS_FETCH_TIMEOUT_MS = 9000;
-
 const MANUAL_PUBLICATIONS = {
     Preprint: [
         {
@@ -179,174 +173,6 @@ function setupGravityModal() {
     });
 }
 
-function inferPublicationCategory(workType = '') {
-    const normalized = String(workType).toLowerCase();
-
-    if (normalized.includes('conference')) {
-        return 'Conference';
-    }
-
-    if (normalized.includes('preprint') || normalized.includes('working-paper')) {
-        return 'Preprint';
-    }
-
-    if (normalized.includes('software') || normalized.includes('database')) {
-        return 'Software Paper';
-    }
-
-    return 'Journal';
-}
-
-function fetchWithTimeout(url, options = {}, timeoutMs = PUBLICATIONS_FETCH_TIMEOUT_MS) {
-    const controller = new AbortController();
-    const timeoutId = window.setTimeout(() => controller.abort(), timeoutMs);
-
-    return fetch(url, {
-        ...options,
-        signal: controller.signal
-    }).finally(() => {
-        window.clearTimeout(timeoutId);
-    });
-}
-
-function readPublicationsCache(cacheKey) {
-    try {
-        const raw = localStorage.getItem(cacheKey);
-        if (!raw) {
-            return null;
-        }
-
-        const parsed = JSON.parse(raw);
-        if (!parsed.timestamp || !parsed.payload) {
-            return null;
-        }
-
-        if (Date.now() - parsed.timestamp > PUBLICATIONS_CACHE_TTL_MS) {
-            localStorage.removeItem(cacheKey);
-            return null;
-        }
-
-        return parsed.payload;
-    } catch (error) {
-        console.warn('Failed to read publications cache:', error);
-        return null;
-    }
-}
-
-function writePublicationsCache(cacheKey, payload) {
-    try {
-        localStorage.setItem(cacheKey, JSON.stringify({
-            timestamp: Date.now(),
-            payload
-        }));
-    } catch (error) {
-        console.warn('Failed to write publications cache:', error);
-    }
-}
-
-function getOrcidFromSemanticExternalIds(externalIds) {
-    if (!externalIds || typeof externalIds !== 'object') {
-        return '';
-    }
-
-    const candidates = externalIds.ORCID || externalIds.orcid || [];
-    if (Array.isArray(candidates)) {
-        return candidates[0] || '';
-    }
-
-    return String(candidates || '');
-}
-
-function mapSemanticExternalIds(externalIds) {
-    if (!externalIds || typeof externalIds !== 'object') {
-        return [];
-    }
-
-    const doi = externalIds.DOI || externalIds.doi;
-    const arxiv = externalIds.ArXiv || externalIds.ARXIV || externalIds.arxiv;
-
-    if (doi) {
-        return [{
-            type: 'DOI',
-            value: String(doi),
-            url: `https://doi.org/${doi}`
-        }];
-    }
-
-    if (arxiv) {
-        return [{
-            type: 'ARXIV',
-            value: String(arxiv),
-            url: `https://arxiv.org/abs/${arxiv}`
-        }];
-    }
-
-    return [];
-}
-
-function inferSemanticPublicationCategory(publicationTypes = []) {
-    const normalized = Array.isArray(publicationTypes)
-        ? publicationTypes.map((type) => String(type).toLowerCase())
-        : [];
-
-    if (normalized.some((type) => type.includes('conference'))) {
-        return 'Conference';
-    }
-
-    if (normalized.some((type) => type.includes('preprint'))) {
-        return 'Preprint';
-    }
-
-    if (normalized.some((type) => type.includes('journal'))) {
-        return 'Journal';
-    }
-
-    return 'Journal';
-}
-
-function normalizeAuthorNames(authors = []) {
-    if (!Array.isArray(authors)) {
-        return [];
-    }
-
-    return authors
-        .map((author) => {
-            if (!author) {
-                return '';
-            }
-
-            if (typeof author === 'string') {
-                return author.trim();
-            }
-
-            if (typeof author.name === 'string') {
-                return author.name.trim();
-            }
-
-            return '';
-        })
-        .filter(Boolean);
-}
-
-function normalizeTopics(topics = []) {
-    if (!Array.isArray(topics)) {
-        return [];
-    }
-
-    const uniqueTopics = new Set();
-
-    topics.forEach((topic) => {
-        const normalizedTopic = String(topic || '').trim();
-        if (!normalizedTopic) {
-            return;
-        }
-
-        uniqueTopics.add(normalizedTopic);
-    });
-
-    return Array.from(uniqueTopics);
-}
-
 function pickPrimaryExternalId(externalIds = []) {
     if (!Array.isArray(externalIds) || externalIds.length === 0) {
         return null;
@@ -410,166 +236,6 @@ function renderPublicationGroups(publicationsByType) {
         .join('');
 }
 
-async function fetchOrcidWorks(orcidId) {
-    const response = await fetchWithTimeout(`${ORCID_API_BASE}/${orcidId}/works`, {
-        headers: {
-            Accept: 'application/json'
-        }
-    });
-
-    if (!response.ok) {
-        throw new Error(`ORCID summary request failed with status ${response.status}`);
-    }
-
-    const data = await response.json();
-    const groups = data.group || [];
-
-    const putCodes = groups
-        .map((group) => group['work-summary'] || [])
-        .flat()
-        .map((summary) => summary['put-code'])
-        .filter(Boolean)
-        .slice(0, 12);
-
-    const workRequests = putCodes.map(async (putCode) => {
-        const workResponse = await fetchWithTimeout(`${ORCID_API_BASE}/${orcidId}/work/${putCode}`, {
-            headers: {
-                Accept: 'application/json'
-            }
-        });
-
-        if (!workResponse.ok) {
-            return null;
-        }
-
-        const work = await workResponse.json();
-        const title = work.title?.title?.value || 'Untitled work';
-        const year = work['publication-date']?.year?.value || '';
-        const type = inferPublicationCategory(work.type);
-        const authors = normalizeAuthorNames((work.contributors?.contributor || []).map((contributor) => (
-            contributor?.['credit-name']?.value || contributor?.['contributor-attributes']?.['contributor-role'] || ''
-        )));
-
-        const externalIds = (work['external-ids']?.['external-id'] || [])
-            .map((id) => {
-                const value = id['external-id-value'];
-                const idType = id['external-id-type'];
-                const url = id['external-id-url']?.value || '';
-
-                if (!value || !idType) {
-                    return null;
-                }
-
-                if (url) {
-                    return { type: idType.toUpperCase(), value, url };
-                }
-
-                if (idType.toLowerCase() === 'doi') {
-                    return { type: 'DOI', value, url: `https://doi.org/${value}` };
-                }
-
-                if (idType.toLowerCase() === 'arxiv') {
-                    return { type: 'ARXIV', value, url: `https://arxiv.org/abs/${value}` };
-                }
-
-                return { type: idType.toUpperCase(), value, url: '' };
-            })
-            .filter(Boolean);
-
-        return {
-            title,
-            year,
-            type,
-            externalIds,
-            citationCount: null,
-            authors,
-            topics: normalizeTopics([type])
-        };
-    });
-
-    const works = (await Promise.all(workRequests)).filter(Boolean);
-
-    return works.reduce((acc, work) => {
-        if (!acc[work.type]) {
-            acc[work.type] = [];
-        }
-        acc[work.type].push(work);
-        return acc;
-    }, {});
-}
-
-async function fetchSemanticScholarWorks(orcidId) {
-    const searchUrl = `${SEMANTIC_SCHOLAR_API_BASE}/author/search?query=${encodeURIComponent(orcidId)}&limit=5&fields=authorId,name,externalIds`;
-    const searchResponse = await fetchWithTimeout(searchUrl, {
-        headers: {
-            Accept: 'application/json'
-        }
-    });
-
-    if (!searchResponse.ok) {
-        throw new Error(`Semantic Scholar author search failed with status ${searchResponse.status}`);
-    }
-
-    const searchData = await searchResponse.json();
-    const authors = searchData.data || [];
-    const normalizedOrcid = String(orcidId).trim();
-
-    const matchingAuthor = authors.find((author) => {
-        const authorOrcid = getOrcidFromSemanticExternalIds(author.externalIds);
-        return authorOrcid === normalizedOrcid;
-    }) || authors[0];
-
-    if (!matchingAuthor || !matchingAuthor.authorId) {
-        throw new Error('Semantic Scholar author not found for ORCID id');
-    }
-
-    const papersUrl = `${SEMANTIC_SCHOLAR_API_BASE}/author/${encodeURIComponent(matchingAuthor.authorId)}/papers?limit=100&fields=title,year,publicationTypes,externalIds,citationCount,authors,fieldsOfStudy,s2FieldsOfStudy`;
-    const papersResponse = await fetchWithTimeout(papersUrl, {
-        headers: {
-            Accept: 'application/json'
-        }
-    });
-
-    if (!papersResponse.ok) {
-        throw new Error(`Semantic Scholar papers request failed with status ${papersResponse.status}`);
-    }
-
-    const papersData = await papersResponse.json();
-    const papers = papersData.data || [];
-
-    const works = papers
-        .filter((paper) => paper && paper.title)
-        .map((paper) => {
-            const semanticTopics = Array.isArray(paper.s2FieldsOfStudy)
-                ? paper.s2FieldsOfStudy.map((entry) => entry?.category).filter(Boolean)
-                : [];
-
-            return {
-                title: paper.title,
-                year: paper.year || '',
-                type: inferSemanticPublicationCategory(paper.publicationTypes),
-                externalIds: mapSemanticExternalIds(paper.externalIds),
-                citationCount: typeof paper.citationCount === 'number' ? paper.citationCount : null,
-                authors: normalizeAuthorNames(paper.authors),
-                topics: normalizeTopics([
-                    ...semanticTopics,
-                    ...(Array.isArray(paper.fieldsOfStudy) ? paper.fieldsOfStudy : []),
-                    ...(Array.isArray(paper.publicationTypes) ? paper.publicationTypes : [])
-                ])
-            };
-        });
-
-    works.sort((a, b) => Number(b.year || 0) - Number(a.year || 0));
-
-    return works.reduce((acc, work) => {
-        if (!acc[work.type]) {
-            acc[work.type] = [];
-        }
-        acc[work.type].push(work);
-        return acc;
-    }, {});
-}
-
 async function loadPublications() {
     const container = document.getElementById('publications-list');
 
@@ -578,18 +244,6 @@ async function loadPublications() {
     }
 
     container.innerHTML = renderPublicationGroups(MANUAL_PUBLICATIONS);
-}
-
-function setupPublicationsRefresh() {
-    const refreshButton = document.getElementById('refresh-publications');
-
-    if (!refreshButton) {
-        return;
-    }
-
-    refreshButton.addEventListener('click', () => {
-        loadPublications();
-    });
 }
 
 function setupContactForm() {
@@ -651,15 +305,43 @@ function setupChatWidget() {
     const chatCloseBtn = document.getElementById('chat-close-btn');
     const chatSendBtn = document.getElementById('chat-send-btn');
     const chatInput = document.getElementById('chat-input');
+    const chatConsent = document.getElementById('chat-consent');
+    const chatConsentCheckbox = document.getElementById('chat-consent-checkbox');
 
     if (!chatWindow || !chatToggleBtn || !chatCloseBtn || !chatSendBtn || !chatInput) {
         return;
     }
 
+    const syncConsentState = (focusInput = false) => {
+        const consented = Boolean(chatConsentCheckbox && chatConsentCheckbox.checked);
+        chatInput.disabled = !consented;
+        chatSendBtn.disabled = !consented;
+        chatInput.placeholder = consented
+            ? 'Ask something about Rayk...'
+            : 'Accept privacy notice above to chat...';
+
+        if (chatConsent) {
+            chatConsent.classList.toggle('consented', consented);
+        }
+
+        if (consented && focusInput) {
+            chatInput.focus();
+        }
+    };
+
+    if (chatConsentCheckbox) {
+        chatConsentCheckbox.addEventListener('change', () => syncConsentState(true));
+    }
+    syncConsentState(false);
+
     const toggleChat = () => {
         chatWindow.classList.toggle('active');
         if (chatWindow.classList.contains('active')) {
-            chatInput.focus();
+            if (chatConsentCheckbox && !chatConsentCheckbox.checked) {
+                chatConsentCheckbox.focus();
+            } else {
+                chatInput.focus();
+            }
         }
     };
 
@@ -699,8 +381,13 @@ async function sendChatMessage() {
     const sendBtn = document.getElementById('chat-send-btn');
     const messagesContainer = document.getElementById('chat-messages');
     const typingIndicator = document.getElementById('typing-indicator');
+    const chatConsentCheckbox = document.getElementById('chat-consent-checkbox');
 
     if (!input || !messagesContainer || !typingIndicator || isChatSending) {
+        return;
+    }
+
+    if (!chatConsentCheckbox || !chatConsentCheckbox.checked) {
         return;
     }
 
@@ -731,7 +418,7 @@ async function sendChatMessage() {
             headers: {
                 'Content-Type': 'application/json'
             },
-            body: JSON.stringify({ message })
+            body: JSON.stringify({ message, consent: true })
         });
 
         let data = {};
@@ -759,7 +446,7 @@ async function sendChatMessage() {
         console.error('Chat network error:', error);
     } finally {
         isChatSending = false;
-        if (sendBtn) {
+        if (sendBtn && chatConsentCheckbox && chatConsentCheckbox.checked) {
             sendBtn.disabled = false;
         }
     }
@@ -768,7 +455,6 @@ async function sendChatMessage() {
 document.addEventListener('DOMContentLoaded', () => {
     setupMobileMenu();
     setupGravityModal();
-    setupPublicationsRefresh();
     setupContactForm();
     setupChatWidget();
     loadPublications();
