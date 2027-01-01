@@ -92,6 +92,7 @@ textarea {
     font-weight: 700;
     font-size: 1.05rem;
     letter-spacing: 0.02em;
+    white-space: nowrap;
 }
 
 .nav-links {
@@ -107,11 +108,13 @@ textarea {
     font-weight: 500;
     padding: 0.45rem 0.7rem;
     border-radius: 999px;
+    white-space: nowrap;
     transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 .nav-links a:hover,
-.nav-links a:focus-visible {
+.nav-links a:focus-visible,
+.nav-links a[aria-current="page"] {
     background-color: var(--accent-soft);
     color: var(--accent-strong);
     outline: none;
@@ -872,7 +875,7 @@ body>footer {
     text-align: center;
 }
 
-@media (max-width: 1100px) {
+@media (max-width: 1180px) {
     .main-nav {
         align-items: flex-start;
         padding-top: 0.95rem;

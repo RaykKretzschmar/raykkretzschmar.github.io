@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Off-Topic Apps &amp; Side Projects | Rayk Kretzschmar</title>
+    <meta name="description"
+        content="Interactive browser experiments, party-game apps, and off-topic GitHub side projects by Rayk Kretzschmar — including the Gravity Simulator and Arschkarte.">
+    <meta name="author" content="Rayk Kretzschmar">
+    <link rel="canonical" href="https://www.rayk.dev/apps/">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.rayk.dev/apps/">
+    <meta property="og:title" content="Off-Topic Apps &amp; Side Projects | Rayk Kretzschmar">
+    <meta property="og:description"
+        content="Interactive browser experiments, party-game apps, and off-topic GitHub side projects by Rayk Kretzschmar.">
+    <meta property="og:image" content="https://www.rayk.dev/images/preview.png">
+
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://www.rayk.dev/apps/">
+    <meta property="twitter:title" content="Off-Topic Apps &amp; Side Projects | Rayk Kretzschmar">
+    <meta property="twitter:description"
+        content="Interactive browser experiments, party-game apps, and off-topic GitHub side projects by Rayk Kretzschmar.">
+    <meta property="twitter:image" content="https://www.rayk.dev/images/preview.png">
+
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/apps.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
+    <script defer src="/_vercel/insights/script.js"></script>
+    <script defer src="/_vercel/speed-insights/script.js"></script>
+</head>
+
+<body class="apps-page">
+    <header class="site-header">
+        <nav class="main-nav">
+            <a href="/" class="logo" aria-label="Go to home">Rayk Kretzschmar</a>
+
+            <button class="burger" id="burger-menu" aria-label="Open menu" aria-expanded="false"
+                aria-controls="nav-links">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <ul id="nav-links" class="nav-links">
+                <li><a href="/" class="nav-link-item">Home</a></li>
+                <li><a href="/#publications" class="nav-link-item">Publications</a></li>
+                <li><a href="/#software-data" class="nav-link-item">Software and Data</a></li>
+                <li><a href="/apps/" class="nav-link-item" aria-current="page">Apps</a></li>
+                <li><a href="/#cv" class="nav-link-item">CV</a></li>
+                <li><a href="/#talks-teaching" class="nav-link-item">Talks and Teaching</a></li>
+                <li><a href="/#contact" class="nav-link-item">Contact</a></li>
+                <li class="social-links">
+                    <a href="https://orcid.org/0009-0007-2326-5457" target="_blank" rel="noopener noreferrer"
+                        aria-label="ORCID">
+                        <i class="bi bi-mortarboard-fill" role="img"></i>
+                    </a>
+                    <a href="https://scholar.google.com/citations?user=yuetOyvrR_wC" target="_blank"
+                        rel="noopener noreferrer" aria-label="Google Scholar">
+                        <i class="bi bi-google" role="img"></i>
+                    </a>
+                    <a href="https://github.com/RaykKretzschmar" target="_blank" rel="noopener noreferrer"
+                        aria-label="GitHub">
+                        <i class="bi bi-github" role="img"></i>
+                    </a>
+                    <a href="https://linkedin.com/in/rayk-kretzschmar/" target="_blank" rel="noopener noreferrer"
+                        aria-label="LinkedIn">
+                        <i class="bi bi-linkedin" role="img"></i>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="apps-main">
+        <section class="apps-hero">
+            <p class="eyebrow">Off-Topic Apps</p>
+            <h1>Playground &amp; Side Projects</h1>
+            <p>Interactive browser experiments, party-game tools, and weekend builds outside my computational
+                metabolomics research &mdash; playable online or open to explore on GitHub.</p>
+            <div class="apps-hero-actions">
+                <a href="#interactive-apps" class="button button-hero-light">
+                    <i class="bi bi-play-circle" aria-hidden="true"></i> Interactive Apps
+                </a>
+                <a href="#github-projects" class="button button-hero-outline">
+                    <i class="bi bi-github" aria-hidden="true"></i> GitHub Projects
+                </a>
+            </div>
+        </section>
+
+        <section id="interactive-apps" class="section-block">
+            <div class="section-head">
+                <p class="eyebrow">Interactive</p>
+                <h2>Web Apps &amp; Experiments</h2>
+                <p>Try these directly in the browser &mdash; built for fun, physics tinkering, and game nights.</p>
+            </div>
+
+            <div class="apps-feature-grid">
+                <article class="app-feature-card">
+                    <div class="app-visual app-visual--arschkarte" aria-hidden="true">
+                        <span class="app-visual-badge">arschkarte.rayk.dev</span>
+                        <div class="app-visual-cards">
+                            <div class="mini-card mini-card--left">
+                                <i class="bi bi-qr-code"></i>
+                                <span>Join</span>
+                            </div>
+                            <div class="mini-card mini-card--center">
+                                <i class="bi bi-suit-spade-fill"></i>
+                                <span>+1 Pt</span>
+                            </div>
+                            <div class="mini-card mini-card--right">
+                                <i class="bi bi-trophy-fill"></i>
+                                <span>Rank</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="app-card-body">
+                        <div class="app-meta-row">
+                            <span class="app-kicker">Party Game Companion &middot; German UI</span>
+                            <span class="status published">Live Web App</span>
+                        </div>
+                        <h3>Arschkarte</h3>
+                        <p>Mobile-first digital companion for the German estimation party game Arschkarte (installable
+                            as a PWA on iOS &amp; Android). Connect players in real time via QR code or a 4-digit room
+                            code, or pass a single device around &mdash; with both official game variants (blind &amp;
+                            open placement), automatic German number parsing, scoring, and live leaderboards.</p>
+                        <ul class="app-tags" aria-label="Technologies">
+                            <li>TypeScript</li>
+                            <li>React</li>
+                            <li>Socket.IO</li>
+                            <li>PWA</li>
+                            <li>QR Multiplayer</li>
+                        </ul>
+                        <div class="app-actions">
+                            <a href="https://arschkarte.rayk.dev/" target="_blank" rel="noopener noreferrer"
+                                class="button button-primary">
+                                <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> Open Arschkarte
+                            </a>
+                            <a href="https://github.com/RaykKretzschmar/arschkarte" target="_blank"
+                                rel="noopener noreferrer" class="button button-secondary">
+                                <i class="bi bi-github" aria-hidden="true"></i> GitHub
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="app-feature-card">
+                    <div class="app-visual app-visual--gravity" aria-hidden="true">
+                        <span class="app-visual-badge">HTML5 Canvas</span>
+                        <svg class="orbit-svg" viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <ellipse cx="200" cy="75" rx="135" ry="48" fill="none" stroke="rgba(148,163,184,0.28)"
+                                stroke-width="1.2" stroke-dasharray="4 5" />
+                            <ellipse cx="200" cy="75" rx="84" ry="30" fill="none" stroke="rgba(94,234,212,0.35)"
+                                stroke-width="1.2" />
+                            <circle cx="52" cy="34" r="1.4" fill="rgba(255,255,255,0.65)" />
+                            <circle cx="348" cy="28" r="1.2" fill="rgba(255,255,255,0.55)" />
+                            <circle cx="315" cy="126" r="1.5" fill="rgba(255,255,255,0.6)" />
+                            <circle cx="88" cy="118" r="1.1" fill="rgba(255,255,255,0.5)" />
+                            <circle cx="200" cy="75" r="16" fill="#facc15" />
+                            <circle cx="200" cy="75" r="26" fill="rgba(250,204,21,0.18)" />
+                            <circle cx="282" cy="69" r="6" fill="#3b82f6" />
+                            <circle cx="98" cy="109" r="4.5" fill="#5eead4" />
+                        </svg>
+                    </div>
+                    <div class="app-card-body">
+                        <div class="app-meta-row">
+                            <span class="app-kicker">Physics Sandbox</span>
+                            <span class="status published">Interactive</span>
+                        </div>
+                        <h3>Gravity Simulator</h3>
+                        <p>Real-time Newtonian N-body orbital sandbox with slingshot body launching,
+                            momentum-conserving collision merging, and ejected debris fragments. Works on desktop and
+                            mobile with drag-to-launch, pinch or scroll zoom, two-finger or Pan-mode panning, and
+                            WASD/arrow camera controls.</p>
+                        <ul class="app-tags" aria-label="Technologies">
+                            <li>JavaScript</li>
+                            <li>HTML5 Canvas</li>
+                            <li>N-Body Physics</li>
+                            <li>Mobile Touch</li>
+                        </ul>
+                        <div class="app-actions">
+                            <a href="/gravity.html" id="open-gravity-sim" class="button button-primary">
+                                <i class="bi bi-play-fill" aria-hidden="true"></i> Launch simulator
+                            </a>
+                            <a href="/gravity.html" class="button button-secondary">
+                                <i class="bi bi-arrows-fullscreen" aria-hidden="true"></i> Fullscreen
+                            </a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="github-projects" class="section-block section-alt">
+            <div class="section-head">
+                <p class="eyebrow">GitHub Archive</p>
+                <h2>Other Interesting Projects</h2>
+                <p>A curated selection of off-topic tools, local AI builds, and software experiments from my GitHub
+                    repositories.</p>
+            </div>
+
+            <div class="apps-project-grid">
+                <article class="app-project-card">
+                    <div class="app-meta-row">
+                        <span class="app-kicker">Local AI App</span>
+                        <span class="status ongoing">Local-First</span>
+                    </div>
+                    <h3>Coach &mdash; Local Personal Mentor AI</h3>
+                    <p>Privacy-preserving personal mentor chatbot built with LangGraph and local Ollama models (Gemma 4
+                        + local embeddings), featuring both a web UI and terminal interface. Uses a three-node
+                        reflection pipeline with SQLite conversation checkpointing and ChromaDB semantic memory recall
+                        with cosine-similarity deduplication.</p>
+                    <ul class="app-tags" aria-label="Technologies">
+                        <li>Python</li>
+                        <li>LangGraph</li>
+                        <li>Ollama</li>
+                        <li>ChromaDB</li>
+                        <li>SQLite</li>
+                    </ul>
+                    <div class="app-actions">
+                        <a href="https://github.com/RaykKretzschmar/Coach" target="_blank" rel="noopener noreferrer"
+                            class="button button-secondary">
+                            <i class="bi bi-github" aria-hidden="true"></i> View on GitHub
+                        </a>
+                    </div>
+                </article>
+
+                <article class="app-project-card">
+                    <div class="app-meta-row">
+                        <span class="app-kicker">Self-Hosted CRM</span>
+                        <span class="status inreview">Private Beta</span>
+                    </div>
+                    <h3>FeWo-Verwaltung</h3>
+                    <p>Lightweight customer and apartment management system for vacation-rental hosts with automated
+                        .docx invoice generation and architecture decision records. Self-hosted on a Raspberry Pi 5
+                        with Django, Gunicorn, Nginx, SQLite, and Zero-Trust Cloudflare Tunneling for full data
+                        sovereignty.</p>
+                    <ul class="app-tags" aria-label="Technologies">
+                        <li>Python</li>
+                        <li>Django</li>
+                        <li>SQLite</li>
+                        <li>Raspberry Pi</li>
+                        <li>Cloudflare Tunnel</li>
+                    </ul>
+                    <div class="app-actions">
+                        <a href="https://github.com/RaykKretzschmar/FeWo-Verwaltung" target="_blank"
+                            rel="noopener noreferrer" class="button button-secondary">
+                            <i class="bi bi-github" aria-hidden="true"></i> View on GitHub
+                        </a>
+                    </div>
+                </article>
+
+                <article class="app-project-card">
+                    <div class="app-meta-row">
+                        <span class="app-kicker">Interpretability Experiment</span>
+                        <span class="status ongoing">Notebook</span>
+                    </div>
+                    <h3>LLM Activation Steering</h3>
+                    <p>Hands-on mechanistic interpretability experiment steering Llama-3.2-3B outputs with
+                        TransformerLens. Extracts contrastive residual-stream activation vectors from opposing concepts
+                        and hooks them into intermediate transformer blocks to nudge generation behavior.</p>
+                    <ul class="app-tags" aria-label="Technologies">
+                        <li>Python</li>
+                        <li>PyTorch</li>
+                        <li>TransformerLens</li>
+                        <li>Mechanistic Interpretability</li>
+                    </ul>
+                    <div class="app-actions">
+                        <a href="https://github.com/RaykKretzschmar/ModelSteering" target="_blank"
+                            rel="noopener noreferrer" class="button button-secondary">
+                            <i class="bi bi-github" aria-hidden="true"></i> View on GitHub
+                        </a>
+                    </div>
+                </article>
+
+                <article class="app-project-card">
+                    <div class="app-meta-row">
+                        <span class="app-kicker">NLP Pipeline</span>
+                        <span class="status published">ML Project</span>
+                    </div>
+                    <h3>Lyric Genre Prediction</h3>
+                    <p>End-to-end text classification workflow fine-tuning DistilBERT on nearly 30,000 Spotify/Genius
+                        song lyrics to predict musical genres. Includes class-balanced downsampling, GPU training, and
+                        evaluation/analysis notebooks.</p>
+                    <ul class="app-tags" aria-label="Technologies">
+                        <li>Python</li>
+                        <li>PyTorch</li>
+                        <li>DistilBERT</li>
+                        <li>NLP</li>
+                        <li>Jupyter</li>
+                    </ul>
+                    <div class="app-actions">
+                        <a href="https://github.com/RaykKretzschmar/LyricGenrePrediction" target="_blank"
+                            rel="noopener noreferrer" class="button button-secondary">
+                            <i class="bi bi-github" aria-hidden="true"></i> View on GitHub
+                        </a>
+                    </div>
+                </article>
+
+                <article class="app-project-card">
+                    <div class="app-meta-row">
+                        <span class="app-kicker">Systems &amp; Algorithms</span>
+                        <span class="status published">C++ CLI</span>
+                    </div>
+                    <h3>Parallel Image Processing</h3>
+                    <p>Collaborative C++ and OpenMP image-enhancement tool comparing primitive, adaptive, local
+                        min/max, and custom thresholding algorithms, backed by Catch2 unit tests and a companion
+                        algorithm engineering paper.</p>
+                    <ul class="app-tags" aria-label="Technologies">
+                        <li>C++</li>
+                        <li>OpenMP</li>
+                        <li>CMake</li>
+                        <li>Catch2</li>
+                    </ul>
+                    <div class="app-actions">
+                        <a href="https://github.com/RaykKretzschmar/Algorithm_Engineering" target="_blank"
+                            rel="noopener noreferrer" class="button button-secondary">
+                            <i class="bi bi-github" aria-hidden="true"></i> View on GitHub
+                        </a>
+                    </div>
+                </article>
+
+                <article class="app-project-card">
+                    <div class="app-meta-row">
+                        <span class="app-kicker">Workflow Automation</span>
+                        <span class="status published">CLI Utility</span>
+                    </div>
+                    <h3>Jira Issue Contributor Updater</h3>
+                    <p>Interactive Python utility using the Jira REST API and JQL queries to bulk-migrate assignees,
+                        reporters, request participants, and watchers from legacy usernames to updated accounts.</p>
+                    <ul class="app-tags" aria-label="Technologies">
+                        <li>Python</li>
+                        <li>Jira REST API</li>
+                        <li>Automation</li>
+                    </ul>
+                    <div class="app-actions">
+                        <a href="https://github.com/RaykKretzschmar/changeIssueContributorConfluence" target="_blank"
+                            rel="noopener noreferrer" class="button button-secondary">
+                            <i class="bi bi-github" aria-hidden="true"></i> View on GitHub
+                        </a>
+                    </div>
+                </article>
+            </div>
+
+            <div class="apps-more-strip">
+                <p>Looking for research software in computational metabolomics and information retrieval? See <a
+                        href="/#software-data">Software and Data</a> on my main profile.</p>
+                <a href="https://github.com/RaykKretzschmar?tab=repositories" target="_blank" rel="noopener noreferrer"
+                    class="button button-secondary">
+                    <i class="bi bi-github" aria-hidden="true"></i> All GitHub repositories
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Rayk Kretzschmar. Research profile in computational metabolomics and bioinformatics.</p>
+    </footer>
+
+    <div id="gravity-modal" class="gravity-modal" hidden aria-hidden="true">
+        <div class="gravity-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="gravity-modal-title">
+            <div class="gravity-modal-header">
+                <h3 id="gravity-modal-title">Gravity Simulator</h3>
+                <div class="gravity-modal-actions">
+                    <a href="/gravity.html" class="gravity-fullscreen-link">Fullscreen</a>
+                    <button id="gravity-modal-close" class="gravity-modal-close" type="button"
+                        aria-label="Close gravity simulator">Close</button>
+                </div>
+            </div>
+            <p class="gravity-modal-help">Drag to launch &middot; Pinch/scroll to zoom &middot; Two-finger drag, Pan
+                mode, or WASD/arrows to pan.</p>
+            <div id="gravity-modal-canvas-wrap" class="gravity-canvas-wrap">
+                <canvas id="gravity-modal-canvas" aria-label="Embedded gravity simulation"></canvas>
+            </div>
+            <div class="gravity-controls" role="toolbar" aria-label="Simulation controls">
+                <div class="gravity-ctrl-group" role="group" aria-label="Interaction mode">
+                    <button id="modal-ctrl-launch" class="gravity-ctrl-btn active" type="button"
+                        aria-pressed="true">Launch</button>
+                    <button id="modal-ctrl-pan" class="gravity-ctrl-btn" type="button" aria-pressed="false">Pan</button>
+                </div>
+                <div class="gravity-ctrl-group" role="group" aria-label="Zoom">
+                    <button id="modal-ctrl-zoom-out" class="gravity-ctrl-btn gravity-ctrl-icon" type="button"
+                        aria-label="Zoom out">&minus;</button>
+                    <button id="modal-ctrl-zoom-in" class="gravity-ctrl-btn gravity-ctrl-icon" type="button"
+                        aria-label="Zoom in">+</button>
+                </div>
+                <div class="gravity-ctrl-group" role="group" aria-label="Simulation actions">
+                    <button id="modal-ctrl-pause" class="gravity-ctrl-btn" type="button"
+                        aria-pressed="false">Pause</button>
+                    <button id="modal-ctrl-center" class="gravity-ctrl-btn" type="button">Center</button>
+                    <button id="modal-ctrl-reset" class="gravity-ctrl-btn" type="button">Reset</button>
+                </div>
+                <span id="modal-ctrl-count" class="gravity-body-count" aria-live="polite">2 bodies</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="/gravity.js"></script>
+    <script src="/script.js"></script>
+</body>
+
+</html>
